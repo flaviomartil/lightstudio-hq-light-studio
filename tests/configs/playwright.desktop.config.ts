@@ -8,7 +8,7 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: '../e2e',
   testMatch: /desktop-(shell|new-site(\.packaged|\.installed)?)\.spec\.ts/,
   // 起窗 + Vite + 构建任务都可能慢；单个用例留足时间，串行避免抢项目目录。
   timeout: 240_000,

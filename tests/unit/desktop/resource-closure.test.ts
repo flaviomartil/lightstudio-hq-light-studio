@@ -340,7 +340,7 @@ describe('桌面打包资源闭包', () => {
   });
 
   it('预览落盘路径与构建常量同源：dist/.preview/<locale>/…，且拒绝逃逸', () => {
-    const root = join('C:', 'project');
+    const root = process.platform === 'win32' ? join('C:', 'project') : '/project';
     expect(resolvePreviewPath(root, 'zh-CN', ['index.html'])).toBe(
       join(root, DIST_DIR, PREVIEW_DIR, 'zh-CN', 'index.html'),
     );

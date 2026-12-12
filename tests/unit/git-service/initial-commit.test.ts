@@ -10,6 +10,7 @@
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
+  chmodSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -166,11 +167,13 @@ async function useHook(repo: Repo, name: string, hook: string): Promise<void> {
   // r110：Git for Windows 的 `$$` 是 MSYS PID，不是 Windows PID；process.kill / CIM /
   // taskkill 都按 Windows PID 工作。`/proc/$$/winpid` 才是可用于跨进程确认的 PID，
   // 非 Windows 环境没有该文件时回退到 `$$`。
+  const hookPath = join(hooksDir, name);
   writeFileSync(
-    join(hooksDir, name),
+    hookPath,
     `#!/bin/sh\nhook_pid=$(cat /proc/$$/winpid 2>/dev/null || echo $$)\necho "$hook_pid" >> "${pidFile}"\n${hook}`,
-    'utf8',
+    { encoding: 'utf8', mode: 0o755 },
   );
+  chmodSync(hookPath, 0o755);
   await git(repo, ['config', '--local', 'core.hooksPath', hooksDir.replaceAll('\\', '/')]);
 }
 
@@ -632,10 +635,12 @@ describe('gitCreateInitialCommit', () => {
   it('直接放进 .git/hooks 的本地钩子不在首提交阶段运行（D-261 的边界，如实记录）', async () => {
     const repo = makeRepo();
     const { paths, expected } = site(repo.root);
-    writeFileSync(
-      join(repo.root, '.git', 'hooks', 'pre-commit'),
-      '#!/bin/sh\necho ran > hook-ran.txt\nexit 0\n',
-    );
+    const localHookPath = join(repo.root, '.git', 'hooks', 'pre-commit');
+    writeFileSync(localHookPath, '#!/bin/sh\necho ran > hook-ran.txt\nexit 0\n', {
+      encoding: 'utf8',
+      mode: 0o755,
+    });
+    chmodSync(localHookPath, 0o755);
 
     const result = await createInitial(repo.root, {
       message: MESSAGE,

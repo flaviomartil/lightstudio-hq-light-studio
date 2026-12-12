@@ -1,7 +1,7 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Light Studio（光影工坊）横幅" width="100%" />
+  <img src=".github/assets/banner-zh.png" alt="Light Studio（光影工坊）横幅" width="100%" />
 </p>
 
 <p align="center">

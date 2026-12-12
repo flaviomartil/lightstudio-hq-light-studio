@@ -451,6 +451,11 @@ body {
   transition-property: background-color, border-color;
   transition-duration: 120ms;
 }
+.dropdown-trigger svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
 @media (hover: hover) {
   .dropdown-trigger:hover {
     background: var(--surface-highest);

@@ -10,7 +10,7 @@ import base from './playwright.block-editor-cost.config.js';
 
 export default defineConfig({
   ...base,
-  testDir: './tests/visual',
+  testDir: '../visual',
   testMatch: /block-editor-cost\.spec\.ts/,
   snapshotPathTemplate: '{testDir}/baselines/{arg}{ext}',
   expect: {

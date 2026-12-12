@@ -161,6 +161,11 @@ jobs:
         if: runner.os == 'Windows'
         run: pnpm exec playwright install chromium
 
+      - name: 配置 CI 测试用 Git 身份
+        run: |
+          git config --global user.name "Light Studio CI"
+          git config --global user.email "ci@lightstudio.local"
+
       - name: 检查板块校验码
         run: node scripts/refresh-block-digests.mjs --family all --check
 

@@ -2,7 +2,7 @@
  * 视觉回归的公共工具：令牌注入、等待可截图、壳层尺寸读数。
  *
  * 等待只用可观察状态（内容出现、字体就绪、图片 decode、抽屉属性），不用
- * `waitForTimeout` 当同步原语；截图参数在 `playwright.visual.config.ts` 统一。
+ * `waitForTimeout` 当同步原语；截图参数在 `tests/configs/playwright.visual.config.ts` 统一。
  */
 import { expect, type Page } from '@playwright/test';
 

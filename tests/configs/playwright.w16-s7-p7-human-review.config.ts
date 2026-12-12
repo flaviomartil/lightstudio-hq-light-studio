@@ -7,21 +7,21 @@
  * 运行的遗留静态服务占用（`serve-site --root …/system-fonts --port 4627`，P5 期残留），
  * 本阶段不终止其他会话的进程，改用 index 4 规避。
  *
- * 运行：`PSB_TEST_PORT_BASE=4620 pnpm exec playwright test --config playwright.w16-s7-p7-human-review.config.ts`
+ * 运行：`PSB_TEST_PORT_BASE=4620 pnpm exec playwright test --config tests/configs/playwright.w16-s7-p7-human-review.config.ts`
  */
 import { defineConfig, devices } from '@playwright/test';
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { TEST_PORTS } from './tests/ports.js';
+import { TEST_PORTS } from '../ports.js';
 
-const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REVIEW_PAGE = '/apps/site-runtime/review-assets/w16-s7-p7-human-review/index.html';
 const REVIEW_PORT = TEST_PORTS.presetPort(4);
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: '../e2e',
   testMatch: 'w16-s7-p7-human-review.spec.ts',
   fullyParallel: true,
   retries: 0,
@@ -37,6 +37,7 @@ export default defineConfig({
   webServer: [
     {
       command: `node tests/visual/serve-site.mjs --root "${resolve(REPO_ROOT)}" --port ${String(REVIEW_PORT)}`,
+      cwd: REPO_ROOT,
       url: `http://127.0.0.1:${String(REVIEW_PORT)}${REVIEW_PAGE}`,
       reuseExistingServer: false,
       timeout: 30_000,

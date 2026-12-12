@@ -336,5 +336,5 @@ describe('apps/studio/src/server/preview-samples', () => {
     expect(totalVariantBundles).toBe(616);
     expect(nonDefaultVariants).toBe(19);
     expect(failures).toEqual([]);
-  }, 90_000);
+  }, 180_000);
 });

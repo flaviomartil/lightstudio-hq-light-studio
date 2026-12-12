@@ -131,11 +131,11 @@ function assertRelativePath(path: string): string {
   return posix;
 }
 
-/** 两个路径是否指向同一处（Windows 大小写不敏感；解析失败一律按不同处理）。 */
+/** 两个路径是否指向同一处（Windows 大小写不敏感；`native` 展开 8.3 短路径；解析失败一律按不同处理）。 */
 function sameRealPath(left: string, right: string): boolean {
   try {
-    const a = realpathSync(left);
-    const b = realpathSync(right);
+    const a = realpathSync.native(left);
+    const b = realpathSync.native(right);
     return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
   } catch {
     return false;

@@ -8,7 +8,7 @@
  * 覆盖：示例站首页/展列/详情/英文态（图片全解码、无横向溢出、导航可用、无关键
  * console/pageerror）；派生块预览页（图标是本地 SVG、无裸英文 token、无横向溢出）。
  *
- * 运行：`pnpm exec playwright test --config playwright.local-photo.config.ts`
+ * 运行：`pnpm exec playwright test --config tests/configs/playwright.local-photo.config.ts`
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

@@ -914,12 +914,15 @@
 }
 
 .ed-page-switcher .dropdown-trigger {
+  height: 28px;
   max-width: 100%;
   min-width: 0;
   overflow: hidden;
 }
 
 .ed-page-switcher .dropdown-trigger svg {
+  width: 12px;
+  height: 12px;
   flex-shrink: 0;
 }
 

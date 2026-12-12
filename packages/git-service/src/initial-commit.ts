@@ -148,8 +148,8 @@ function tailOf(text: string, limit = 600): string {
 
 function sameRealPath(left: string, right: string): boolean {
   try {
-    const a = realpathSync(left);
-    const b = realpathSync(right);
+    const a = realpathSync.native(left);
+    const b = realpathSync.native(right);
     return process.platform === 'win32' ? a.toLowerCase() === b.toLowerCase() : a === b;
   } catch {
     return false;

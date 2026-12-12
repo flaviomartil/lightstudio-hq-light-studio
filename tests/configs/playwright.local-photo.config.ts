@@ -6,16 +6,16 @@
  * 与 e2e（+0/+1）、视觉（+2/+3）零交集。
  *
  * 运行：
- *   pnpm exec playwright test --config playwright.local-photo.config.ts
+ *   pnpm exec playwright test --config tests/configs/playwright.local-photo.config.ts
  */
 import { defineConfig, devices } from '@playwright/test';
 
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { TEST_PORTS } from './tests/ports.js';
+import { TEST_PORTS } from '../ports.js';
 
-const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE_DIST = join(REPO_ROOT, 'examples', 'local-photo-site', 'site-project', 'dist');
 const REVIEW_ROOT = join(REPO_ROOT, 'apps', 'site-runtime', 'review-assets', 'system-fonts');
 const SITE_PORT = TEST_PORTS.presetPort(0);
@@ -23,13 +23,14 @@ const REVIEW_PORT = TEST_PORTS.presetPort(1);
 
 const staticServer = (root: string, port: number, probe: string) => ({
   command: `node tests/visual/serve-site.mjs --root "${root}" --port ${String(port)}`,
+  cwd: REPO_ROOT,
   url: `http://127.0.0.1:${String(port)}${probe}`,
   reuseExistingServer: false,
   timeout: 30_000,
 });
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: '../e2e',
   testMatch: 'local-photo-example.spec.ts',
   fullyParallel: true,
   retries: 0,

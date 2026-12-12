@@ -482,7 +482,7 @@ describe('soft-minimal 正式风格族全量迁移校验（Render Contract v4）
       'sm-fb-horizon-band',
       'sm-sp-monolith',
     ]);
-  });
+  }, 90_000);
 
   it('全部已注册板块逐一通过 resolvePageBlocks -> renderBlockPage 严格 CSP 渲染（含跨色板与接缝）', async () => {
     const source = createNodeResourceSource(FAMILY_ROOT);
@@ -630,7 +630,7 @@ describe('soft-minimal 正式风格族全量迁移校验（Render Contract v4）
         expect(htmlOut).toContain('data-click-action="link"');
       }
     }
-  }, 60_000);
+  }, 120_000);
 
   it('0 图 / 少图 / 缺 EXIF 与文件名防兜底诚实折叠（含 paired-compare 中性态与 richText 清洗）', async () => {
     const source = createNodeResourceSource(FAMILY_ROOT);

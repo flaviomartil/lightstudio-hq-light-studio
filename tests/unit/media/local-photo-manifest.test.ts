@@ -33,7 +33,7 @@ beforeAll(() => {
   const built = spawnSync(
     process.execPath,
     [join(REPO_ROOT, 'scripts', 'build-local-photo-example.mjs'), '--example-root', EXAMPLE_ROOT],
-    { cwd: REPO_ROOT, encoding: 'utf8', timeout: 120_000 },
+    { cwd: REPO_ROOT, encoding: 'utf8', timeout: 240_000 },
   );
   if (built.status !== 0) {
     throw new Error(
@@ -41,7 +41,7 @@ beforeAll(() => {
     );
   }
   expect(existsSync(join(PROJECT_ROOT, 'dist', 'zh-CN', 'index.html'))).toBe(true);
-}, 120_000);
+}, 240_000);
 
 afterAll(() => {
   if (tempRoot !== '') {

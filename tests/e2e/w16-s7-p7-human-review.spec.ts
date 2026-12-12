@@ -9,7 +9,7 @@
  * 导出→清空→导入→应用往返、四类坏输入拒绝、备注 XSS、键盘操作、双视口无横向溢出。
  * 本文件不产生任何人工观察结论——它只证明工具行为。
  *
- * 运行：`PSB_TEST_PORT_BASE=4620 pnpm exec playwright test --config playwright.w16-s7-p7-human-review.config.ts`
+ * 运行：`PSB_TEST_PORT_BASE=4620 pnpm exec playwright test --config tests/configs/playwright.w16-s7-p7-human-review.config.ts`
  */
 import { readFileSync } from 'node:fs';
 

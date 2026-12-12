@@ -7,22 +7,22 @@
  * （无裸 token、图标 SVG 数、无横向溢出、计算字体栈）才是通过判据。
  *
  * 运行：
- *   pnpm exec playwright test --config playwright.system-font.visual.config.ts            # 比对
- *   pnpm exec playwright test --config playwright.system-font.visual.config.ts --update-snapshots  # 首次建基线
+ *   pnpm exec playwright test --config tests/configs/playwright.system-font.visual.config.ts            # 比对
+ *   pnpm exec playwright test --config tests/configs/playwright.system-font.visual.config.ts --update-snapshots  # 首次建基线
  */
 import { defineConfig, devices } from '@playwright/test';
 
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { TEST_PORTS } from './tests/ports.js';
+import { TEST_PORTS } from '../ports.js';
 
-const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REVIEW_ROOT = join(REPO_ROOT, 'apps', 'site-runtime', 'review-assets', 'system-fonts');
 const REVIEW_PORT = TEST_PORTS.presetPort(2);
 
 export default defineConfig({
-  testDir: './tests/visual',
+  testDir: '../visual',
   testMatch: 'system-font-blocks.spec.ts',
   fullyParallel: false,
   retries: 0,
@@ -48,6 +48,7 @@ export default defineConfig({
   webServer: [
     {
       command: `node tests/visual/serve-site.mjs --root "${REVIEW_ROOT}" --port ${String(REVIEW_PORT)}`,
+      cwd: REPO_ROOT,
       url: `http://127.0.0.1:${String(REVIEW_PORT)}/review-index.html`,
       reuseExistingServer: false,
       timeout: 30_000,

@@ -9,7 +9,7 @@
  * 人工源稿视觉验收仍未做（101 项开放项之一），本 spec 的绿色不闭合那一项。
  *
  * 运行：
- *   pnpm exec playwright test --config playwright.system-font.visual.config.ts
+ *   pnpm exec playwright test --config tests/configs/playwright.system-font.visual.config.ts
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

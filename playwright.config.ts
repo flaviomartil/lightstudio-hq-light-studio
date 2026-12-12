@@ -36,9 +36,9 @@ const UI_ORIGIN = `http://127.0.0.1:${String(UI_PORT)}`;
 export default defineConfig({
   testDir: './tests/e2e',
   // 以下 spec 各自挂在独立配置或历史归档配置下，不进默认 `pnpm test:e2e`：
-  // - desktop-* → playwright.desktop.config.ts
-  // - block-editor / block-editor-cost → playwright.block-editor*.config.ts
-  // - local-photo-example → playwright.local-photo.config.ts
+  // - desktop-* → tests/configs/playwright.desktop.config.ts
+  // - block-editor / block-editor-cost → tests/configs/playwright.block-editor*.config.ts
+  // - local-photo-example → tests/configs/playwright.local-photo.config.ts
   // - w16-s7-p6/p7/p8-* → 各自阶段七专项配置
   // - block-runtime-batch → 独立静态资产批量浏览器测试（依赖 avif 构建样本）
   testIgnore:

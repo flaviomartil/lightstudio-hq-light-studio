@@ -3,7 +3,7 @@ import base from './playwright.block-editor.config.js';
 
 export default defineConfig({
   ...base,
-  testDir: './tests/visual',
+  testDir: '../visual',
   testMatch: /block-editor\.spec\.ts/,
   snapshotPathTemplate: '{testDir}/baselines/{arg}{ext}',
   expect: {

@@ -6,21 +6,21 @@
  * 示例站相对链接也因此与服务语境一致）。端口取本检出派生段的预设台账第 3 槽
  * （P5 用 0/1 槽，零交集；ADR-0049 / D-188）。
  *
- * 运行：`pnpm exec playwright test --config playwright.w16-s7-p6-asset-review.config.ts`
+ * 运行：`pnpm exec playwright test --config tests/configs/playwright.w16-s7-p6-asset-review.config.ts`
  */
 import { defineConfig, devices } from '@playwright/test';
 
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { TEST_PORTS } from './tests/ports.js';
+import { TEST_PORTS } from '../ports.js';
 
-const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const REVIEW_PAGE = '/apps/site-runtime/review-assets/w16-s7-p6-asset-review/index.html';
 const REVIEW_PORT = TEST_PORTS.presetPort(2);
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: '../e2e',
   testMatch: 'w16-s7-p6-asset-review.spec.ts',
   fullyParallel: true,
   retries: 0,
@@ -35,6 +35,7 @@ export default defineConfig({
   webServer: [
     {
       command: `node tests/visual/serve-site.mjs --root "${resolve(REPO_ROOT)}" --port ${String(REVIEW_PORT)}`,
+      cwd: REPO_ROOT,
       url: `http://127.0.0.1:${String(REVIEW_PORT)}${REVIEW_PAGE}`,
       reuseExistingServer: false,
       timeout: 30_000,

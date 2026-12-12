@@ -2,7 +2,7 @@ desktop:
   - changed-files:
       - any-glob-to-any-file:
           - apps/desktop/**
-          - playwright.desktop.config.ts
+          - tests/configs/playwright.desktop.config.ts
 
 studio:
   - changed-files:

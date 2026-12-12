@@ -33,6 +33,9 @@ import { DIST_DIR, PREVIEW_DIR } from '../../../packages/skill-cli/src/commands/
 
 const ROOT = process.cwd();
 const DESKTOP_DIR = join(ROOT, 'apps', 'desktop');
+const FAKE_RESOURCES =
+  process.platform === 'win32' ? join('C:', 'fake', 'resources') : '/fake/resources';
+const FAKE_PROJECT = process.platform === 'win32' ? join('C:', 'project') : '/project';
 const requireFromProjectIo = createRequire(join(ROOT, 'packages', 'project-io', 'package.json'));
 const yaml = requireFromProjectIo('yaml') as { parse: (text: string) => unknown };
 
@@ -153,7 +156,7 @@ describe('B-CFG 打包配置闭包', () => {
   });
 
   it('B-CFG-02 packagedLayout 的七个入口全部落在 extraResources 的 to 集合里', () => {
-    const resources = join('C:', 'fake', 'resources');
+    const resources = FAKE_RESOURCES;
     const layout = packagedLayout(resources);
     const targets = resourceTargets();
 
@@ -221,7 +224,7 @@ describe('B-CFG 打包配置闭包', () => {
     }
 
     // 反证：给绝对 resourcesPath 时结果跟着走，说明上面不是「永远相对」的巧合。
-    const absolute = packagedLayout(join('C:', 'fake', 'resources'));
+    const absolute = packagedLayout(FAKE_RESOURCES);
     expect(isAbsolute(absolute.kernelEntry)).toBe(true);
     expect(absolute.kernelEntry.includes(ROOT)).toBe(false);
   });
@@ -394,7 +397,7 @@ describe('B-FAM 生产族根发现', () => {
 
 describe('B-PREV 预览落盘路径', () => {
   it('B-PREV-01 locale 段拒绝面：空/点/空格/斜杠一律 null，合法 locale 通过', () => {
-    const root = join('C:', 'project');
+    const root = FAKE_PROJECT;
     for (const locale of ['', '..', 'zh CN', 'zh/CN', '.']) {
       expect(resolvePreviewPath(root, locale, ['index.html']), `locale=${locale}`).toBeNull();
     }
@@ -406,7 +409,7 @@ describe('B-PREV 预览落盘路径', () => {
   });
 
   it('B-PREV-02 segments 拒绝面；合法嵌套落在 dist/.preview/<locale>/ 且与构建常量一致', () => {
-    const root = join('C:', 'project');
+    const root = FAKE_PROJECT;
     // 与既有用例的差异：这里把「空串 / 点 / 反斜杠 / 盘符 / 点开头」逐段枚举成表，
     // 既有的 resource-closure.test.ts 只挑了单个样本。
     const rejected = ['', '.', '..', 'a\\b', 'a:b', '.hidden', '..hidden'];

@@ -7,8 +7,15 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { writeFile, mkdir, rename } from 'node:fs/promises';
+import {
+  chmodSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
+import { chmod, writeFile, mkdir, rename } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -783,8 +790,9 @@ describe('§5.1 init', () => {
     const configDir = await freshDir('init-commit-foreign-git-config');
     dirs.push(configDir);
     const configPath = join(configDir, 'gitconfig');
+    const hookPath = join(hooksDir, 'pre-commit');
     await writeFile(
-      join(hooksDir, 'pre-commit'),
+      hookPath,
       [
         '#!/bin/sh',
         'git config --local audit.writer extern',
@@ -794,8 +802,9 @@ describe('§5.1 init', () => {
         'exit 1',
         '',
       ].join('\n'),
-      'utf8',
+      { encoding: 'utf8', mode: 0o755 },
     );
+    await chmod(hookPath, 0o755);
     await writeFile(
       configPath,
       `[core]\n\thooksPath = "${hooksDir.replaceAll('\\', '/')}"\n`,
@@ -841,7 +850,9 @@ describe('§5.1 init', () => {
     const configDir = await freshDir('init-commit-clean-git-config');
     dirs.push(configDir);
     const configPath = join(configDir, 'gitconfig');
-    await writeFile(join(hooksDir, 'pre-commit'), '#!/bin/sh\nexit 1\n', 'utf8');
+    const cleanHookPath = join(hooksDir, 'pre-commit');
+    await writeFile(cleanHookPath, '#!/bin/sh\nexit 1\n', { encoding: 'utf8', mode: 0o755 });
+    await chmod(cleanHookPath, 0o755);
     await writeFile(
       configPath,
       `[core]\n\thooksPath = "${hooksDir.replaceAll('\\', '/')}"\n`,
@@ -943,7 +954,9 @@ describe('§5.1 init', () => {
     const configDir = await freshDir('init-commit-pre-staged-config');
     dirs.push(configDir);
     const configPath = join(configDir, 'gitconfig');
-    await writeFile(join(hooksDir, 'pre-commit'), '#!/bin/sh\nexit 1\n', 'utf8');
+    const preStagedHookPath = join(hooksDir, 'pre-commit');
+    await writeFile(preStagedHookPath, '#!/bin/sh\nexit 1\n', { encoding: 'utf8', mode: 0o755 });
+    await chmod(preStagedHookPath, 0o755);
     await writeFile(
       configPath,
       `[core]\n\thooksPath = "${hooksDir.replaceAll('\\', '/')}"\n`,
@@ -1027,11 +1040,16 @@ describe('§5.1 init', () => {
     const configDir = await freshDir('init-commit-conflict-config');
     dirs.push(configDir);
     const configPath = join(configDir, 'gitconfig');
+    const conflictHookPath = join(hooksDir, 'pre-commit');
     await writeFile(
-      join(hooksDir, 'pre-commit'),
+      conflictHookPath,
       '#!/bin/sh\necho "external content" > project.json\nexit 0\n',
-      { encoding: 'utf8' },
+      {
+        encoding: 'utf8',
+        mode: 0o755,
+      },
     );
+    await chmod(conflictHookPath, 0o755);
     await writeFile(
       configPath,
       `[core]\n\thooksPath = "${hooksDir.replaceAll('\\', '/')}"\n`,
@@ -1243,11 +1261,12 @@ describe('§5.1 init 首提交：候选 → 核对 → 转正 → 对齐（r93�
   /** 挂一个真实的 pre-commit 钩子；全局与系统 Git 配置都指向测试自己的文件。 */
   function usePreCommitHook(hook: string): void {
     const hooksDir = outsideDir('hooks');
-    writeFileSync(
-      join(hooksDir, 'pre-commit'),
-      ['#!/bin/sh', ...hook.split('\n'), ''].join('\n'),
-      'utf8',
-    );
+    const hookPath = join(hooksDir, 'pre-commit');
+    writeFileSync(hookPath, ['#!/bin/sh', ...hook.split('\n'), ''].join('\n'), {
+      encoding: 'utf8',
+      mode: 0o755,
+    });
+    chmodSync(hookPath, 0o755);
     const configPath = join(hooksDir, 'gitconfig');
     writeFileSync(
       configPath,

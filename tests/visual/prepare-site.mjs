@@ -1,7 +1,7 @@
 /**
  * 公开站视觉夹具准备（B2 S0）。
  *
- * 由 `playwright.visual.config.ts` 第三个 webServer 的命令链调用
+ * 由 `tests/configs/playwright.visual.config.ts` 第三个 webServer 的命令链调用
  * （`node prepare-site.mjs && node serve-site.mjs`），不放在配置顶层：
  * Playwright 会再次求值配置模块，顶层删除会和正在运行的服务抢文件
  * （`prepare-project.mjs` 头注记的同一个坑）。

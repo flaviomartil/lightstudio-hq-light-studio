@@ -3,7 +3,7 @@
  * editorial-cascade；B2 U2 增 editorial-archival；B2 柱廊批 U1 增
  * editorial-colonnade；B2 格窗批 U2 增 editorial-lattice）。
  *
- * 工具链按预设参数化的单一真相：`playwright.visual.config.ts` 从这里读清单生成
+ * 工具链按预设参数化的单一真相：`tests/configs/playwright.visual.config.ts` 从这里读清单生成
  * 「每预设一个 webServer + 一个 Playwright 项目」（端口/项目名唯一），spec 从这里
  * 拿扩展后的 `test`（自定义夹具 `sitePreset`）按项目读到自己那一套端口。
  * 新增预设 = 在 `SITE_PRESETS` 加一行 + 在 spec 的基线清单里给该 id 配页面表。

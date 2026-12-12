@@ -7,7 +7,7 @@ sources:
   - tests/visual/block-pairing.spec.ts
   - tests/visual/support/review-only-source.ts
   - tests/visual/support/adapter-runtime.ts
-  - playwright.visual.config.ts
+  - tests/configs/playwright.visual.config.ts
   - docs/dev/w16-s3-adaptation-a1.json
   - docs/dev/w16-s3-adaptation-a2.json
   - docs/dev/w16-s3-adaptation-a3.json

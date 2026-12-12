@@ -11,7 +11,7 @@
  * 错误、缺失资源与横向溢出逐项记录。机器测量结果与人工验收分开——本文件不闭合
  * 人工源稿视觉（0/101）。
  *
- * 运行：`pnpm exec playwright test --config playwright.w16-s7-p6-asset-review.config.ts`
+ * 运行：`pnpm exec playwright test --config tests/configs/playwright.w16-s7-p6-asset-review.config.ts`
  */
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

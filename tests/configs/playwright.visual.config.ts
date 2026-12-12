@@ -21,18 +21,16 @@
  */
 import { defineConfig, devices } from '@playwright/test';
 
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { SitePresetFixtures } from './tests/visual/site-presets.js';
+import type { SitePresetFixtures } from '../visual/site-presets.js';
 
-const REPO_ROOT = dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BLOCK_REVIEW_ONLY = process.env.PSB_VISUAL_SCOPE === 'block-review';
 const BLOCK_RUNTIME_ONLY = process.env.PSB_VISUAL_SCOPE === 'block-runtime';
 const BLOCK_ONLY = BLOCK_REVIEW_ONLY || BLOCK_RUNTIME_ONLY;
-const SITE_PRESETS = BLOCK_ONLY
-  ? []
-  : (await import('./tests/visual/site-presets.js')).SITE_PRESETS;
+const SITE_PRESETS = BLOCK_ONLY ? [] : (await import('../visual/site-presets.js')).SITE_PRESETS;
 const TEST_PORTS = BLOCK_ONLY
   ? {
       visualApi: 0,
@@ -40,7 +38,7 @@ const TEST_PORTS = BLOCK_ONLY
       presetCapacity: 0,
       presetPort: () => 0,
     }
-  : (await import('./tests/ports.js')).TEST_PORTS;
+  : (await import('../ports.js')).TEST_PORTS;
 const PROJECT_DIR = join(REPO_ROOT, 'tests', '.tmp', 'visual-studio');
 const API_PORT = TEST_PORTS.visualApi;
 const UI_PORT = TEST_PORTS.visualUi;
@@ -59,6 +57,7 @@ const siteDistDir = (id: string): string =>
 /** 公开站预设 × 1 的静态伺服与构建：同一条命令链，同样不在配置顶层动文件。 */
 const siteWebServers = SITE_PRESETS.map((preset) => ({
   command: `node tests/visual/prepare-site.mjs --preset ${preset.id} && node tests/visual/serve-site.mjs --root "${siteDistDir(preset.id)}" --port ${String(preset.port)}`,
+  cwd: REPO_ROOT,
   url: `http://127.0.0.1:${String(preset.port)}/zh-CN/`,
   reuseExistingServer: false,
   timeout: 240_000,
@@ -89,7 +88,7 @@ const defaultProjects = [
 ];
 
 export default defineConfig<SitePresetFixtures>({
-  testDir: './tests/visual',
+  testDir: '../visual',
   // 基线按调用方给的文件名落到 tests/visual/baselines/<route>-<width>x<height>-<state>.png。
   snapshotPathTemplate: '{testDir}/baselines/{arg}{ext}',
   fullyParallel: false,
@@ -137,6 +136,7 @@ export default defineConfig<SitePresetFixtures>({
         webServer: [
           {
             command: `node tests/visual/prepare-project.mjs && node apps/studio/scripts/serve.mjs --project "${PROJECT_DIR}" --port ${String(API_PORT)}`,
+            cwd: REPO_ROOT,
             // health 需要令牌，裸请求是 401；Playwright 把 400–403 也当「服务已就绪」。
             url: `http://127.0.0.1:${String(API_PORT)}/api/health`,
             reuseExistingServer: false,
@@ -146,6 +146,7 @@ export default defineConfig<SitePresetFixtures>({
           },
           {
             command: `pnpm --filter @psb/studio dev --port ${String(UI_PORT)}`,
+            cwd: REPO_ROOT,
             url: UI_ORIGIN,
             env: {
               PSB_STUDIO_PROJECT: PROJECT_DIR,

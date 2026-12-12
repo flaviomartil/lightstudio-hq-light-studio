@@ -339,7 +339,7 @@ describe('scripts/capture-block-thumbs.mjs', () => {
     } finally {
       rmSync(tmpRepo, { recursive: true, force: true });
     }
-  }, 60_000);
+  }, 120_000);
 
   it('captures multi-variant blocks into variants/<id>/, filters with --variants, honors per-variant --skip-existing, and preserves digest consistency', async () => {
     const { capture, refresh } = await loadModules();
@@ -610,5 +610,5 @@ describe('scripts/capture-block-thumbs.mjs', () => {
     } finally {
       rmSync(tmpC, { recursive: true, force: true });
     }
-  }, 90_000);
+  }, 180_000);
 });

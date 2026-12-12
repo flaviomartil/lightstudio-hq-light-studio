@@ -1,7 +1,7 @@
 /**
  * 视觉回归夹具准备（S0）。
  *
- * 由 `playwright.visual.config.ts` 的第一个 webServer 命令调用，不放在配置顶层：
+ * 由 `tests/configs/playwright.visual.config.ts` 的第一个 webServer 命令调用，不放在配置顶层：
  * Playwright 会再次求值配置模块，顶层删除会和正在运行的服务抢 `.studio/session.json`。
  *
  * 复制 `tests/fixtures/typical` → `tests/.tmp/visual-studio`，`git init` 后做一次

@@ -363,17 +363,19 @@ describe('verifyCreatedProject', () => {
 
 describe('buildInitInvocation 的根路径处理', () => {
   it('盘符根不传 --name（交给 init 的默认名）', () => {
+    const fsRoot = process.platform === 'win32' ? resolve('E:\\') : '/';
+    const repoRoot = join(fsRoot, 'repo');
     const invocation = buildInitInvocation({
-      root: resolve('E:\\'),
+      root: fsRoot,
       packaged: false,
       resourcesPath: 'unused',
-      repoRoot: join('E:', 'repo'),
+      repoRoot,
     });
     expect(invocation.args).toEqual([
-      join('E:', 'repo', 'scripts', 'psb.mjs'),
+      join(repoRoot, 'scripts', 'psb.mjs'),
       'init',
       '--root',
-      resolve('E:\\'),
+      fsRoot,
     ]);
   });
 });
@@ -541,11 +543,12 @@ describe('verifyCreatedProject 的随包 Git 解析', () => {
     await mkdir(join(root, '.git', 'refs', 'heads'), { recursive: true });
     await writeFile(join(root, '.git', 'HEAD'), 'ref: refs/heads/main\n');
     await writeFile(join(root, '.git', 'refs', 'heads', 'main'), '0'.repeat(40) + '\n');
+    const missingGit = join('E:', 'missing', 'git.exe');
     const result = await verifyCreatedProject(root, {
-      command: join('E:', 'missing', 'git.exe'),
+      command: missingGit,
       available: false,
     });
-    expect(result).toEqual({ ok: false, reason: '随包 Git 不可用：E:\\missing\\git.exe' });
+    expect(result).toEqual({ ok: false, reason: `随包 Git 不可用：${missingGit}` });
   });
 });
 

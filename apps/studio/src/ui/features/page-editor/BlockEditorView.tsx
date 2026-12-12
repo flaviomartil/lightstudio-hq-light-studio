@@ -777,7 +777,15 @@ function orderCollectionsAsTree(
 
 function IconArrowLeft(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <path d="M10 3 5 8l5 5" />
     </svg>
   );
@@ -785,7 +793,15 @@ function IconArrowLeft(): ReactElement {
 
 function IconChevronDown(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="12"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      viewBox="0 0 16 16"
+      width="12"
+    >
       <path d="m4 6 4 4 4-4" />
     </svg>
   );
@@ -793,7 +809,15 @@ function IconChevronDown(): ReactElement {
 
 function IconPanelLeft(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <rect height="11" rx="1.5" width="12" x="2" y="2.5" />
       <path d="M6 2.5v11" />
     </svg>
@@ -802,7 +826,15 @@ function IconPanelLeft(): ReactElement {
 
 function IconPanelRight(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <rect height="11" rx="1.5" width="12" x="2" y="2.5" />
       <path d="M10 2.5v11" />
     </svg>
@@ -811,7 +843,15 @@ function IconPanelRight(): ReactElement {
 
 function IconEye(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.4" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <path d="M1.5 8s2.5-4.5 6.5-4.5S14.5 8 14.5 8s-2.5 4.5-6.5 4.5S1.5 8 1.5 8Z" />
       <circle cx="8" cy="8" r="2" />
     </svg>
@@ -820,7 +860,15 @@ function IconEye(): ReactElement {
 
 function IconUndo(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <path d="M4.5 6.5H10a3.5 3.5 0 1 1 0 7H7.5M4.5 6.5 7 4M4.5 6.5 7 9" />
     </svg>
   );
@@ -828,7 +876,15 @@ function IconUndo(): ReactElement {
 
 function IconRedo(): ReactElement {
   return (
-    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 16 16">
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      viewBox="0 0 16 16"
+      width="14"
+    >
       <path d="M11.5 6.5H6a3.5 3.5 0 1 0 0 7h2.5M11.5 6.5 9 4M11.5 6.5 9 9" />
     </svg>
   );
