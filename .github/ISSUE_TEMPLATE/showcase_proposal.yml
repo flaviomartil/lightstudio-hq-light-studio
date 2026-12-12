@@ -1,7 +1,7 @@
 name: Showcase Proposal / 示例站投稿提案
 description: Propose a Light Studio showcase portfolio theme to build and submit / 提议一个要构建并投稿的 Light Studio 示例摄影站主题
 title: '[Showcase]: '
-labels: ['showcase', 'contrib:showcase']
+labels: ['showcase']
 body:
   - type: markdown
     attributes:
