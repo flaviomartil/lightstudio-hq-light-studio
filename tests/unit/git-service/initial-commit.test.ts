@@ -943,8 +943,8 @@ describe('gitCreateInitialCommit', () => {
     const head = await headOf(repo);
     const branch = (await git(repo, ['symbolic-ref', 'HEAD'])).trim();
     expect(head).not.toBeNull();
-    // 让产品走到「等待真实 index.lock」的位置，再删除引用。
-    await new Promise((resolveDelay) => setTimeout(resolveDelay, 300));
+    // 须显著大于 refCommitWaitMs（400ms），避免 Linux 上 git 启动极快导致钩子在超时前退出并落入 head-moved。
+    await new Promise((resolveDelay) => setTimeout(resolveDelay, 800));
     expect(existsSync(join(repo.root, '.git', 'index.lock'))).toBe(true);
     const removed = spawnSync(
       'git',

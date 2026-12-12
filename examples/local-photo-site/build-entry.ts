@@ -15,7 +15,12 @@
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { planVariants, readImageMeta, renderVariants } from '../../packages/media/src/index.js';
+import {
+  createWorkerPool,
+  planVariants,
+  readImageMeta,
+  renderVariants,
+} from '../../packages/media/src/index.js';
 import { runBuild, systemDeps } from '../../packages/skill-cli/src/index.js';
 import type { KernelDeps } from '../../packages/skill-cli/src/index.js';
 
@@ -56,6 +61,7 @@ function fixedDeps(repoRoot: string, projectRoot: string): KernelDeps {
 export async function deriveOriginals(projectRoot: string): Promise<number> {
   const originalsDir = join(projectRoot, 'assets', 'originals');
   const names = await readdir(originalsDir);
+  const pool = createWorkerPool();
   let count = 0;
   for (const name of names) {
     const dot = name.lastIndexOf('.');
@@ -72,9 +78,11 @@ export async function deriveOriginals(projectRoot: string): Promise<number> {
         naming: 'public',
       },
       planVariants(meta),
+      pool,
     );
     count += 1;
   }
+  await pool.drain();
   return count;
 }
 
