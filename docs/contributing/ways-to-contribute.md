@@ -53,15 +53,16 @@ Two deployment sub-tracks:
 
 Build and submit real photography portfolio showcase sites created authentically with Light Studio.
 
-- **Quality & privacy bar**: Must be built and exported directly via `psb build` + `psb check --level publish` (zero blocking diagnostics; never hand-edit generated HTML to fake compliance). All photographs must be original works owned by the contributor or clearly licensed CC0 with no portrait-privacy disputes, `location: null` (zero EXIF GPS coordinates), and zero external network requests.
+- **Quality & privacy bar**: Must be built and exported directly via `psb build` + `psb check --level publish` (zero blocking diagnostics; never hand-edit generated HTML to fake compliance). All photographs must be original works owned by the contributor or clearly licensed CC0 with no portrait-privacy disputes, `location: null` (zero EXIF GPS coordinates), and zero external network requests. Capture desktop (`1440x900`) and mobile (`390x844`) screenshots from the real exported `dist/` output.
 - **Automated workflow**: Load `.github/skills/contrib-showcase-site/SKILL.md` before packaging and submitting your PR.
+- **How to propose / claim (Track C)**: Open a **Showcase Proposal** issue from the issue form (or comment on an existing showcase discussion thread) with your proposed theme/genre and official style family (`swiss-editorial` or `soft-minimal`). Before submitting your PR, include the `psb check --level publish` output and desktop/mobile screenshots as described in the skill.
 
 ## 3. Claiming Tasks via GitHub Issues
 
 To avoid duplicated effort across contributors:
 
-1. Browse open issues tagged `good first issue` or `help wanted` (or open a short proposal issue if none exists yet).
-2. Leave a brief comment on the issue before starting work (for example, `"I'd like to take this — targeting <platform/block>"`).
+1. Browse open issues tagged `good first issue` or `help wanted`, or open a proposal issue (use the **Showcase Proposal** template for Track C, or a short proposal for other tracks if none fits).
+2. Leave a brief comment on the issue before starting work (for example, `"I'd like to take this — targeting <platform/block/showcase theme>"`).
 3. Keep each PR focused on one block, one deployment guide, or one showcase entry, and follow [CONTRIBUTING.md](../../CONTRIBUTING.md) and [`.github/pull_request_template.md`](../../.github/pull_request_template.md).
 
 ---
@@ -107,13 +108,14 @@ pnpm studio --project tests/.tmp/demo-site
 
 使用 Light Studio 真实编排、校验并导出完整的示例摄影作品站，展示不同风格族与搭配组合在实际作品集中的呈现效果。
 
-- **真实性与版权底线**：必须通过真实构建与 `psb check --level publish` 零阻塞导出（严禁手改导出 HTML 假冒）；照片须为贡献者原创授权或明确 CC0 免版权且无肖像隐私争议；强校验 `location: null`（零 GPS 残留）与零外网请求。
+- **真实性与版权底线**：必须通过真实构建与 `psb check --level publish` 零阻塞导出（严禁手改导出 HTML 假冒）；照片须为贡献者原创授权或明确 CC0 免版权且无肖像隐私争议；强校验 `location: null`（零 GPS 残留）与零外网请求；请从真实导出的 `dist/` 产物截取桌面端（`1440x900`）与移动端（`390x844`）截图。
 - **自动化技能卡**：加载 `.github/skills/contrib-showcase-site/SKILL.md` 完成自检与提交流程。
+- **如何提案/认领（赛道三）**：请使用 Issue 表单中新建 **Showcase Proposal / 示例站投稿提案**（或在既有讨论串下留言），写清拟投稿的题材/主题与官方风格族（`swiss-editorial` 或 `soft-minimal`）。提交 PR 前请按技能卡要求附上 `psb check --level publish` 输出以及桌面端/移动端截图。
 
 ## 3. 通过 GitHub Issues 认领任务
 
 为避免不同贡献者重复劳动：
 
-1. 先查看带有 `good first issue` 或 `help wanted` 标签的 Issue（若尚无对应 Issue，可先提一条简短说明拟做的平台或板块）。
-2. 在对应 Issue 下留一条简短认领留言后即可开分支开发。
+1. 先查看带有 `good first issue` 或 `help wanted` 标签的 Issue（若没有合适 Issue，可新建提案 Issue：赛道三请使用 **Showcase Proposal** 模板，其余赛道可先发简短提案）。
+2. 在对应 Issue 下留一条简短认领留言后即可开分支开发（例如：“I'd like to take this — targeting <platform/block/showcase theme>”）。
 3. 每次 PR 专注一个板块、一篇部署指南或一个示例站，并按 [CONTRIBUTING.zh-CN.md](../../CONTRIBUTING.zh-CN.md) 与 [`.github/pull_request_template.md`](../../.github/pull_request_template.md) 完成门禁验证。

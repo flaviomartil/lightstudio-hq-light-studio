@@ -1,0 +1,59 @@
+name: Showcase Proposal / 示例站投稿提案
+description: Propose a Light Studio showcase portfolio theme to build and submit / 提议一个要构建并投稿的 Light Studio 示例摄影站主题
+title: '[Showcase]: '
+labels: ['showcase', 'contrib:showcase']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing a showcase site to Light Studio! / 感谢为 Light Studio 投稿示例摄影站！
+
+        Before opening this proposal, please read:
+        - [`.github/skills/contrib-showcase-site/SKILL.md`](https://github.com/lightstudio-hq/light-studio/blob/main/.github/skills/contrib-showcase-site/SKILL.md)
+        - [`docs/contributing/ways-to-contribute.md`](https://github.com/lightstudio-hq/light-studio/blob/main/docs/contributing/ways-to-contribute.md)
+
+        **Authenticity & privacy bar (summary)**: build via real Light Studio pipeline (`pnpm psb check --level publish` + `pnpm psb build`), original or CC0 photos only, zero EXIF GPS (`location: null`), zero external network requests, strict CSP, and screenshots from real exported `dist/`.
+
+  - type: input
+    id: theme
+    attributes:
+      label: Theme / Genre / 主题与题材
+      description: What photography genre/theme do you want to build? / 你想做什么题材/主题的示例站？
+      placeholder: 'e.g. Documentary street monograph / 建筑几何作品集'
+    validations:
+      required: true
+
+  - type: dropdown
+    id: style_family
+    attributes:
+      label: Official style family / 官方风格族
+      description: Which official style family will you demonstrate? / 你计划使用哪个官方风格族？
+      options:
+        - swiss-editorial
+        - soft-minimal
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan
+    attributes:
+      label: Planned approach / 计划说明（可选）
+      description: Briefly describe the site structure (pages/collections) and any variant choices. / 简要说明站点结构（页面/合集）与风格变体选择。
+      placeholder: |
+        - Style family: swiss-editorial
+        - Pages: Home, Gallery, About
+        - Notes: ...
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements / 提交前确认
+      options:
+        - label: I have read the showcase skill and ways-to-contribute guide. / 我已阅读 showcase 指南与贡献赛道说明。
+          required: true
+        - label: I will only submit work built through the real Light Studio pipeline (no hand-edited exported HTML/CSS/JS to fake compliance). / 我承诺只提交通过真实 Light Studio 流程构建的成果，不手改导出文件以伪造合规。
+          required: true
+        - label: All photos will be my original work or explicitly CC0/public domain, with no portrait/privacy disputes and zero EXIF GPS. / 所有照片为原创或明确 CC0/公有领域，无肖像/隐私争议且零 EXIF GPS。
+          required: true
