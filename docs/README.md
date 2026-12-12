@@ -150,6 +150,18 @@ status: living
 - [B2 任务书：站点模板内容（黑金单方向，产品级重建）](dev/b2-templates-brief.md)
 - [Cimaise 摄影模板移植任务书](dev/cimaise-template-migration-brief.md) —— 在不复制 Cimaise 服务端运行时的前提下，把其成熟的摄影展示版式重建为本项目可验证、可换版、可静态发布的模板
 - [收口批任务书：Studio「导出 zip」按钮（ADR-0050）+ M04-R05 发布级升级（ADR-0052）](dev/closeout-brief.md)
+- [阿里云 ECS + Docker 部署指南（alibaba-ecs-docker）](dev/deployment/alibaba-ecs-docker.md) —— 自托管赛道：阿里云 ECS 上以 Docker Compose + Nginx 运行 server 模式单人后台，含安全组放通
+- [阿里云 OSS 部署指南（alibaba-oss）](dev/deployment/alibaba-oss.md) —— 静态赛道：OSS 静态页面托管承载 dist/<locale>/，含对象元数据缓存头与 CDN 可选加速
+- [百度云 BOS 部署指南（baidu-bos）](dev/deployment/baidu-bos.md) —— 静态赛道：BOS 静态网站托管承载 dist/<locale>/，含默认首页与缓存元数据设置
+- [个人 VPS / NAS + Docker + Caddy 部署指南（caddy-docker-vps）](dev/deployment/caddy-docker-vps.md) —— 自托管赛道：任意 VPS 或 NAS 上以 Docker Compose + Caddy 自动 HTTPS 运行 server 模式单人后台
+- [Cloudflare Pages 部署指南（cloudflare-pages）](dev/deployment/cloudflare-pages.md) —— 静态赛道：把 dist/<locale>/ 产物直传 Cloudflare Pages，用 _headers 落实 /assets/* immutable 与 HTML no-cache
+- [GitHub Pages 部署指南（github-pages）](dev/deployment/github-pages.md) —— 静态赛道：把 dist/<locale>/ 产物发布到 gh-pages 分支或用户站点仓库，根域名与项目子路径两种形态的 basePath 取舍
+- [华为云云耀服务器 HECS + Docker 部署指南（huawei-hecs-docker）](dev/deployment/huawei-hecs-docker.md) —— 自托管赛道：华为云云耀服务器（HECS）上以 Docker Compose + Caddy 运行 server 模式单人后台
+- [华为云 OBS 部署指南（huawei-obs）](dev/deployment/huawei-obs.md) —— 静态赛道：OBS 静态网站托管承载 dist/<locale>/，含并行上传与缓存元数据
+- [个人 VPS / NAS + Docker + Nginx 部署指南（nginx-docker-vps）](dev/deployment/nginx-docker-vps.md) —— 自托管赛道：任意 VPS 或 NAS 上以 Docker Compose + Nginx 运行 server 模式单人后台，自带证书路径
+- [多云部署指南索引（deployment）](dev/deployment/README.md) —— Light Studio 云部署配方索引：纯静态托管与自托管两赛道 11 篇平台指南的入口与实测状态口径
+- [腾讯云 COS / EdgeOne 部署指南（tencent-cos-edgeone）](dev/deployment/tencent-cos-edgeone.md) —— 静态赛道：COS 静态网站托管原点加 EdgeOne 加速域名，含大陆节点 ICP 备案与缓存元数据设置
+- [腾讯云轻量应用服务器 + Docker 部署指南（tencent-lighthouse-docker）](dev/deployment/tencent-lighthouse-docker.md) —— 自托管赛道：腾讯云轻量服务器（Lighthouse）上以 Docker Compose + Caddy 运行 server 模式单人后台
 - [托管出口指引（四类出口）](dev/hosting-exits.md) —— 面向站长的部署出口指南——zip 手动上传、对象存储、托管平台、自托管四条路各写「前置条件 → 步骤 → 常见坑」，全部从 build-output.md 的产物事实出发，不发明未实现的开关
 - [夜间推进简报（Wave 3）](dev/overnight-brief.md)
 - [并行工作树](dev/parallel-worktrees.md) —— 什么时候值得拆工作树、目录与分支怎么命名、每个树的硬边界、一轮结束必须写什么、主会话怎么汇流并删树
